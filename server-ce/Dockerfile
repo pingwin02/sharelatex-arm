@@ -53,6 +53,7 @@ ADD server-ce/config/env.sh /etc/overleaf/env.sh
 # ---------------
 ADD server-ce/nginx/nginx.conf.template /etc/nginx/templates/nginx.conf.template
 ADD server-ce/nginx/overleaf.conf /etc/nginx/sites-enabled/overleaf.conf
+RUN python3 -c "from pathlib import Path; p = Path('/etc/nginx/sites-enabled/overleaf.conf'); p.write_text(p.read_text().replace(r'output\.([a-z.]+)$', r'output\.(?!zip$)([a-z.]+)$'))"
 ADD server-ce/nginx/clsi-nginx.conf /etc/nginx/sites-enabled/clsi-nginx.conf
 
 
